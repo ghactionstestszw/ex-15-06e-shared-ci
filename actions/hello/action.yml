@@ -1,0 +1,18 @@
+name: Hello
+description: Greets and reports the calling repository
+inputs:
+  who:
+    description: Who to greet
+    required: true
+outputs:
+  message:
+    description: The greeting
+    value: ${{ steps.say.outputs.message }}
+runs:
+  using: composite
+  steps:
+    - id: say
+      shell: bash
+      env:
+        WHO: ${{ inputs.who }}
+      run: echo "message=Hello $WHO from shared-ci, called by $GITHUB_REPOSITORY" >> "$GITHUB_OUTPUT"
